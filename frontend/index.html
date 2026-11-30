@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoiceSahay – Fill forms just by speaking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+  <!-- Welcome: one tap (browsers only allow sound after a tap) -> Sahay starts talking by itself -->
+  <div id="welcome" class="welcome" role="dialog" aria-labelledby="wTitle">
+    <div class="wbox">
+      <p class="brand">VoiceSahay</p>
+      <h1 id="wTitle">बोलिए — फॉर्म हम भर देंगे</h1>
+      <p class="wsub">Just speak. Sahay will fill the form with you.<br>Choose your language to begin.</p>
+      <div id="langGrid" class="langs"></div>
+      <p id="wNote" class="wnote"></p>
+    </div>
+  </div>
+
+  <header class="top">
+    <h1>VoiceSahay</h1>
+    <p>Fill forms just by speaking</p>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: the real form. The assistant reads THIS HTML to learn what to ask. -->
+    <section class="formpane" aria-label="Application form">
+      <form id="grievance-form" novalidate>
+        <h2>Public Grievance Registration</h2>
+        <p class="hint">Fields marked <span class="req">*</span> are required.</p>
+
+        <div class="field">
+          <label for="full_name">Full name <span class="req" aria-hidden="true">*</span></label>
+          <input id="full_name" name="full_name" type="text" required minlength="2" autocomplete="name">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="age">Age <span class="req" aria-hidden="true">*</span></label>
+            <input id="age" name="age" type="number" required min="1" max="120">
+          </div>
+          <div class="field">
+            <label for="mobile">Mobile number <span class="req" aria-hidden="true">*</span></label>
+            <input id="mobile" name="mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric">
+          </div>
+        </div>
+
+        <fieldset class="field" data-group>
+          <legend>Gender <span class="req" aria-hidden="true">*</span></legend>
+          <label class="choice"><input type="radio" name="gender" value="Male" required data-aliases="पुरुष,आदमी,પુરુષ,ஆண்,పురుషు,পুরুষ,man">Male</label>
+          <label class="choice"><input type="radio" name="gender" value="Female" data-aliases="महिला,औरत,स्त्री,મહિલા,સ્ત્રી,பெண்,మహిళ,స్త్రీ,মহিলা,woman">Female</label>
+          <label class="choice"><input type="radio" name="gender" value="Other" data-aliases="अन्य,इतर,અન્ય,மற்ற,ఇతర,অন্য">Other</label>
+        </fieldset>
+
+        <div class="row">
+          <div class="field">
+            <label for="state">State <span class="req" aria-hidden="true">*</span></label>
+            <select id="state" name="state" required>
+              <option value="">Select state</option>
+              <option data-aliases="महाराष्ट्र,મહારાષ્ટ્ર,மகாராஷ்டிரா,మహారాష్ట్ర,মহারাষ্ট্র">Maharashtra</option>
+              <option data-aliases="गुजरात,ગુજરાત,குஜராத்,గుజరాత్,গুজরাট">Gujarat</option>
+              <option data-aliases="तमिलनाडु,तमिळनाडू,તમિલનાડુ,தமிழ்நாடு,తమిళనాడు,তামিলনাড়ু,tamilnadu">Tamil Nadu</option>
+              <option data-aliases="तेलंगाना,તેલંગાણા,தெலங்கானா,తెలంగాణ,তেলেঙ্গানা">Telangana</option>
+              <option data-aliases="पश्चिम बंगाल,પશ્ચિમ બંગાળ,மேற்கு வங்காளம்,పశ్చిమ బెంగాల్,পশ্চিমবঙ্গ,bengal">West Bengal</option>
+              <option data-aliases="दिल्ली,દિલ્હી,டெல்லி,ఢిల్లీ,দিল্লি">Delhi</option>
+              <option data-aliases="उत्तर प्रदेश,ઉત્તર પ્રદેશ,உத்தரப் பிரதேசம்,ఉత్తర ప్రదేశ్,উত্তরপ্রদেশ">Uttar Pradesh</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="district">District <span class="req" aria-hidden="true">*</span></label>
+            <input id="district" name="district" type="text" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">Address <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="address" name="address" rows="2" required minlength="5"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="category">Grievance category <span class="req" aria-hidden="true">*</span></label>
+          <select id="category" name="category" required>
+            <option value="">Select category</option>
+            <option data-aliases="water,पानी,पाणी,પાણી,தண்ணீர்,నీరు,জল">Water Supply</option>
+            <option data-aliases="road,सड़क,रस्ता,રસ્તો,சாலை,రోడ్డు,রাস্তা">Roads &amp; Transport</option>
+            <option data-aliases="electric,power,बिजली,वीज,વીજળી,மின்சாரம்,కరెంటు,విద్యుత్,বিদ্যুৎ">Electricity</option>
+            <option data-aliases="sanitation,waste,garbage,सफाई,कचरा,स्वच्छता,સફાઈ,துப்புரவு,పారిశుధ్యం,পরিচ্ছন্নতা,ময়লা">Sanitation &amp; Waste</option>
+            <option data-aliases="health,hospital,स्वास्थ्य,आरोग्य,આરોગ્ય,மருத்துவம்,ఆరోగ్యం,স্বাস্থ্য">Health Services</option>
+            <option data-aliases="कुछ और,इतर,અન્ય,வேறு,ఇతర,অন্য,अन्य">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="description">Describe your complaint <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" rows="4" required minlength="10"></textarea>
+        </div>
+
+        <button type="submit" class="submit">Submit complaint</button>
+      </form>
+      <div id="done" class="done" hidden role="status">
+        <strong>Complaint submitted.</strong> Reference number: <span id="doneRef"></span>
+      </div>
+    </section>
+
+    <!-- RIGHT: Sahay, the voice assistant -->
+    <aside class="assistant" aria-label="Voice assistant Sahay">
+      <header class="ahead">
+        <div class="avatar" aria-hidden="true">सहाय</div>
+        <div class="who"><strong>Sahay</strong><span id="status" role="status">Ready</span></div>
+        <button id="endBtn" class="ghost sm" type="button">End</button>
+      </header>
+
+      <div id="wave" class="wave" aria-hidden="true"></div>
+      <p id="caption" class="caption" aria-live="polite"></p>
+      <p id="heard" class="heard"></p>
+      <button id="doneTalking" class="done-talking" type="button" hidden>I'm done speaking</button>
+
+      <div class="progress" aria-label="Progress"><div id="bar"></div></div>
+      <p id="count" class="count">0 of 0 answered</p>
+      <p id="notice" class="notice" role="alert"></p>
+      <button id="sampleBtn" class="ghost" type="button" hidden>Use sample answer (demo)</button>
+
+      <ol id="log" class="log" aria-label="Conversation"></ol>
+
+      <form id="typed" class="typed">
+        <label for="typedText">Microphone not working? Type your answer</label>
+        <div><input id="typedText" type="text" autocomplete="off"><button type="submit">Send</button></div>
+      </form>
+
+      <ul id="review" class="review" hidden aria-label="Your answers"></ul>
+      <p id="badges" class="badges"></p>
+    </aside>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

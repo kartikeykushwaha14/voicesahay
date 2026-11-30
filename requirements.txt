@@ -1,0 +1,12 @@
+# ---- always installed ----
+fastapi==0.115.6
+uvicorn==0.34.0
+httpx==0.28.1
+numpy>=1.26
+
+# ---- optional: real OmniVoice voice (GPU only). The light Docker image skips everything below this line. ----
+# Without Docker, FIRST install PyTorch with CUDA (otherwise pip gives you a CPU-only build):
+#   pip install torch==2.8.0+cu128 torchaudio==2.8.0+cu128 --extra-index-url https://download.pytorch.org/whl/cu128
+# then this file installs the two lines below:
+omnivoice
+soundfile

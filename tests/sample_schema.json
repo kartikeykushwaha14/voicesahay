@@ -1,0 +1,304 @@
+[
+ {
+  "name": "full_name",
+  "label": "Full name",
+  "type": "text",
+  "required": true,
+  "pattern": null,
+  "min": null,
+  "max": null,
+  "minlength": "2"
+ },
+ {
+  "name": "age",
+  "label": "Age",
+  "type": "number",
+  "required": true,
+  "pattern": null,
+  "min": "1",
+  "max": "120",
+  "minlength": null
+ },
+ {
+  "name": "mobile",
+  "label": "Mobile number",
+  "type": "tel",
+  "required": true,
+  "pattern": "[6-9][0-9]{9}",
+  "min": null,
+  "max": null,
+  "minlength": null
+ },
+ {
+  "name": "gender",
+  "label": "Gender",
+  "type": "radio",
+  "required": true,
+  "pattern": null,
+  "min": null,
+  "max": null,
+  "minlength": null,
+  "options": [
+   {
+    "value": "Male",
+    "label": "Male",
+    "aliases": [
+     "पुरुष",
+     "आदमी",
+     "પુરુષ",
+     "ஆண்",
+     "పురుషు",
+     "পুরুষ",
+     "man"
+    ]
+   },
+   {
+    "value": "Female",
+    "label": "Female",
+    "aliases": [
+     "महिला",
+     "औरत",
+     "स्त्री",
+     "મહિલા",
+     "સ્ત્રી",
+     "பெண்",
+     "మహిళ",
+     "స్త్రీ",
+     "মহিলা",
+     "woman"
+    ]
+   },
+   {
+    "value": "Other",
+    "label": "Other",
+    "aliases": [
+     "अन्य",
+     "इतर",
+     "અન્ય",
+     "மற்ற",
+     "ఇతర",
+     "অন্য"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "state",
+  "label": "State",
+  "type": "select",
+  "required": true,
+  "pattern": null,
+  "min": null,
+  "max": null,
+  "minlength": null,
+  "options": [
+   {
+    "value": "Maharashtra",
+    "label": "Maharashtra",
+    "aliases": [
+     "महाराष्ट्र",
+     "મહારાષ્ટ્ર",
+     "மகாராஷ்டிரா",
+     "మహారాష్ట్ర",
+     "মহারাষ্ট্র"
+    ]
+   },
+   {
+    "value": "Gujarat",
+    "label": "Gujarat",
+    "aliases": [
+     "गुजरात",
+     "ગુજરાત",
+     "குஜராத்",
+     "గుజరాత్",
+     "গুজরাট"
+    ]
+   },
+   {
+    "value": "Tamil Nadu",
+    "label": "Tamil Nadu",
+    "aliases": [
+     "तमिलनाडु",
+     "तमिळनाडू",
+     "તમિલનાડુ",
+     "தமிழ்நாடு",
+     "తమిళనాడు",
+     "তামিলনাড়ু",
+     "tamilnadu"
+    ]
+   },
+   {
+    "value": "Telangana",
+    "label": "Telangana",
+    "aliases": [
+     "तेलंगाना",
+     "તેલંગાણા",
+     "தெலங்கானா",
+     "తెలంగాణ",
+     "তেলেঙ্গানা"
+    ]
+   },
+   {
+    "value": "West Bengal",
+    "label": "West Bengal",
+    "aliases": [
+     "पश्चिम बंगाल",
+     "પશ્ચિમ બંગાળ",
+     "மேற்கு வங்காளம்",
+     "పశ్చిమ బెంగాల్",
+     "পশ্চিমবঙ্গ",
+     "bengal"
+    ]
+   },
+   {
+    "value": "Delhi",
+    "label": "Delhi",
+    "aliases": [
+     "दिल्ली",
+     "દિલ્હી",
+     "டெல்லி",
+     "ఢిల్లీ",
+     "দিল্লি"
+    ]
+   },
+   {
+    "value": "Uttar Pradesh",
+    "label": "Uttar Pradesh",
+    "aliases": [
+     "उत्तर प्रदेश",
+     "ઉત્તર પ્રદેશ",
+     "உத்தரப் பிரதேசம்",
+     "ఉత్తర ప్రదేశ్",
+     "উত্তরপ্রদেশ"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "district",
+  "label": "District",
+  "type": "text",
+  "required": true,
+  "pattern": null,
+  "min": null,
+  "max": null,
+  "minlength": null
+ },
+ {
+  "name": "address",
+  "label": "Address",
+  "type": "textarea",
+  "required": true,
+  "pattern": null,
+  "min": null,
+  "max": null,
+  "minlength": "5"
+ },
+ {
+  "name": "category",
+  "label": "Grievance category",
+  "type": "select",
+  "required": true,
+  "pattern": null,
+  "min": null,
+  "max": null,
+  "minlength": null,
+  "options": [
+   {
+    "value": "Water Supply",
+    "label": "Water Supply",
+    "aliases": [
+     "water",
+     "पानी",
+     "पाणी",
+     "પાણી",
+     "தண்ணீர்",
+     "నీరు",
+     "জল"
+    ]
+   },
+   {
+    "value": "Roads & Transport",
+    "label": "Roads & Transport",
+    "aliases": [
+     "road",
+     "सड़क",
+     "रस्ता",
+     "રસ્તો",
+     "சாலை",
+     "రోడ్డు",
+     "রাস্তা"
+    ]
+   },
+   {
+    "value": "Electricity",
+    "label": "Electricity",
+    "aliases": [
+     "electric",
+     "power",
+     "बिजली",
+     "वीज",
+     "વીજળી",
+     "மின்சாரம்",
+     "కరెంటు",
+     "విద్యుత్",
+     "বিদ্যুৎ"
+    ]
+   },
+   {
+    "value": "Sanitation & Waste",
+    "label": "Sanitation & Waste",
+    "aliases": [
+     "sanitation",
+     "waste",
+     "garbage",
+     "सफाई",
+     "कचरा",
+     "स्वच्छता",
+     "સફાઈ",
+     "துப்புரவு",
+     "పారిశుధ్యం",
+     "পরিচ্ছন্নতা",
+     "ময়লা"
+    ]
+   },
+   {
+    "value": "Health Services",
+    "label": "Health Services",
+    "aliases": [
+     "health",
+     "hospital",
+     "स्वास्थ्य",
+     "आरोग्य",
+     "આરોગ્ય",
+     "மருத்துவம்",
+     "ఆరోగ్యం",
+     "স্বাস্থ্য"
+    ]
+   },
+   {
+    "value": "Other",
+    "label": "Other",
+    "aliases": [
+     "कुछ और",
+     "इतर",
+     "અન્ય",
+     "வேறு",
+     "ఇతర",
+     "অন্য",
+     "अन्य"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "description",
+  "label": "Describe your complaint",
+  "type": "textarea",
+  "required": true,
+  "pattern": null,
+  "min": null,
+  "max": null,
+  "minlength": "10"
+ }
+]

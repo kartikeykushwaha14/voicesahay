@@ -1,0 +1,71 @@
+# ONE file for everything. Open http://localhost:3000 after starting.
+#
+#   docker compose up --build                  LIGHT  : demo mode + browser voice. Starts on ANY machine, no keys, no GPU.
+#                                                       (this is what the hackathon judges run)
+#   docker compose up --build voicesahay-gpu   FULL   : installs PyTorch(CUDA) + OmniVoice and runs the voice on your NVIDIA GPU.
+#   docker compose --profile ollama up -d      OPTIONAL free local LLM (then: docker compose exec ollama ollama pull qwen2.5:7b)
+#
+# GPU check (Docker Desktop on Windows needs the NVIDIA driver + WSL2):
+#   docker run --rm --gpus all nvidia/cuda:12.8.0-base-ubuntu22.04 nvidia-smi
+# Keys go in a .env file (copy .env.example). None are needed to start.
+
+x-env: &env                       # settings shared by both app services
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-latest}
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
+  GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+  OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+  OPENROUTER_MODEL: ${OPENROUTER_MODEL:-meta-llama/llama-3.3-70b-instruct:free}
+  OLLAMA_URL: ${OLLAMA_URL:-}
+  OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+  LLM_PRIORITY: ${LLM_PRIORITY:-gemini,groq,openrouter,ollama}
+  WISPR_API_KEY: ${WISPR_API_KEY:-}
+  OMNIVOICE_MODEL: ${OMNIVOICE_MODEL:-k2-fsa/OmniVoice}
+  OMNIVOICE_DEVICE: ${OMNIVOICE_DEVICE:-}
+  OMNIVOICE_STEPS: ${OMNIVOICE_STEPS:-16}
+  TTS_SEED: ${TTS_SEED:-7}
+
+services:
+  voicesahay:                     # default: starts with a plain `docker compose up`
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      <<: *env
+      TTS_PROVIDER: browser
+    volumes:
+      - ./data:/app/data          # submitted forms + saved voices
+    restart: unless-stopped
+
+  voicesahay-gpu:                 # FULL: only starts when you name it (profile "gpu"). OmniVoice runs on the GPU, never on CPU.
+    profiles: ["gpu"]
+    build:
+      context: .
+      args:
+        WITH_TTS: "true"
+    ports:
+      - "3000:3000"
+    environment:
+      <<: *env
+      TTS_PROVIDER: omnivoice
+    volumes:
+      - ./data:/app/data
+      - hf-cache:/root/.cache/huggingface     # the downloaded model is kept between runs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  ollama:                         # optional free local LLM
+    image: ollama/ollama
+    profiles: ["ollama"]
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  ollama:
+  hf-cache:
